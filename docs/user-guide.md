@@ -47,3 +47,33 @@
 - **Confirmation Required:** Selecting a historical snapshot enters view mode first; a branch is created and charged **only after explicit confirmation** (`Use 1 rewind?`). Canceling (`Cancel`) leaves both timelines and rewind counters untouched.
 - **Who Pays (`requester == live().turn`):** Rewind eligibility and payment are always evaluated against the **live turn** (`live().turn`), never the side whose turn it happens to be inside the previewed snapshot. Only the player whose turn it currently is on the live board can initiate and pay 1 rewind (`"Only the player to move can rewind."`).
 - **No Refunds Across Time Travel:** Player resource counters (`Player players_[2]`) are stored outside `State` snapshots. Rewinding to an earlier state or switching timelines never restores or refunds rewinds already spent earlier in the session.
+
+---
+
+## 3. Game Modes and Special Abilities (Sprint 6)
+
+### Game Modes
+- **Practice:** 5 rewinds per player, 0 special abilities (learning and testing ideas).
+- **Competitive:** 1 rewind per player, 0 special abilities (serious match with one takeback).
+- **Competitive + Abilities:** 1 rewind per player, 1 shared special ability per player.
+
+### Special Abilities (Competitive + Abilities Mode)
+1. **Knight Step:** Moves a Knight one square orthogonally (up, down, left, or right) instead of its normal L-shape jump (planned as Knight Swap in early notes, standardized as Knight Step).
+2. **Bishop Step:** Moves a Bishop one square orthogonally (up, down, left, or right), allowing it to change square color.
+3. **Pawn Strike:** Captures an enemy piece directly one square forward in front of the Pawn instead of capturing diagonally.
+
+### Ability and Resource Rules
+- **One Shared Counter per Player:** Using any one ability consumes that player's single ability charge for the entire game.
+- **Spent Only on Legal Execution:** Canceling or attempting an illegal/king-exposing move spends nothing.
+- **No Refunds:** Rewinding or reaching a draw/ending never refunds spent rewinds or abilities.
+
+---
+
+## 4. Controls, Building and Installation
+
+- **Move Piece:** Click a friendly piece, then click a highlighted destination square.
+- **Inspect History (Free):** Click any move in the move list or any node in the Timeline browser.
+- **Rewind and Branch:** On your live turn while viewing an earlier position, click Continue from here and confirm Use 1 rewind (or click Back to live game).
+- **Special Ability:** Click Use ability, select Knight Step, Bishop Step, or Pawn Strike, and play the move.
+- **Build from Source:** Requires CMake 3.20+ and a C++17 compiler (raylib 5.5 is fetched automatically if missing). Run: cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release
+- **Run:** Launch RewindChess.exe with the assets/ folder in the same directory.

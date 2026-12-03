@@ -61,3 +61,9 @@ Only the five-rewind configuration is available. The three modes and powers arri
 Retains the former version5. The provisional allowance is the Practice limit; all three modes arrive in sprint 6.
 
 The backlogs also include the group's planned website, documentation and QA work. This game snapshot does not certify website completion or historical activity by its owners. See [the eight sprint backlogs](../planning/Sprint_Backlogs_8_Weeks.md).
+
+## Building and Running (Sprint 6)
+
+- **Requirements:** CMake 3.20+ and a C++17 compiler (raylib 5.5 downloads automatically via FetchContent if not installed).
+- **Build:** cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release
+- **Run:** Launch RewindChess.exe with the assets/ folder alongside the executable. See docs/user-guide.md for rules, modes, abilities, and controls.
