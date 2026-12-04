@@ -15,10 +15,10 @@ using namespace std;
 bool isSquareAttacked(const State &state, Square square, int bySide);
 bool isInCheck(const State &state, int side);
 bool isLegalMove(const State &state, const Move &move);
-vector<Move> getLegalMoves(const State &state);
+vector<Move> getLegalMoves(const State &state, int ability = NO_ABILITY);
 State applyMove(const State &state, const Move &move);
 string getMoveNotation(const State &state, const Move &move, const State &next);
-bool hasInsufficientMaterial(const State &state);
+bool hasInsufficientMaterial(const State &state, bool abilitiesRemain = false);
 string getPositionKey(const State &state);
 
 int opposite(int side) {
@@ -51,7 +51,11 @@ string squareName(Square square) {
     return string(1, char('a' + square.col)) + char('8' - square.row);
 }
 
-
+string modeName(int mode) {
+    if (mode == PRACTICE_MODE) return "Practice";
+    if (mode == COMPETITIVE_MODE) return "Competitive";
+    return "Competitive + Abilities";
+}
 
 
 
@@ -136,8 +140,15 @@ bool canCastle(const State &state, const Move &move) {
     return !isSquareAttacked(transit, middle, opposite(side));
 }
 
+// A swapped pawn can also reach its last rank and use the usual promotion picker.
 Square promotionSquare(const State &state, const Move &move) {
-    if (state.at(move.from).type == PAWN && (move.to.row == 0 || move.to.row == 7)) return move.to;
+    if (move.ability == KNIGHT_SWAP) {
+        if (state.at(move.to).type == PAWN && move.from.row == homeRow(opposite(state.turn))) {
+            return move.from;
+        }
+    } else if (state.at(move.from).type == PAWN && (move.to.row == 0 || move.to.row == 7)) {
+        return move.to;
+    }
     return Square();
 }
 
@@ -145,7 +156,12 @@ bool matchesPieceMovement(const State &state, const Move &move) {
     if (!move.from.valid() || !move.to.valid() || move.from.sameAs(move.to)) return false;
     Piece piece = state.at(move.from), target = state.at(move.to);
     if (piece.empty() || piece.side != state.turn) return false;
-    if (!target.empty() && (target.side == piece.side || target.type == KING)) {
+    if (move.ability == KNIGHT_SWAP) {
+        if (piece.type != KNIGHT || target.empty() || target.side != piece.side ||
+            !pieceAttacks(state, move.from, move.to)) {
+            return false;
+        }
+    } else if (!target.empty() && (target.side == piece.side || target.type == KING)) {
         return false;
     }
     bool promotes = promotionSquare(state, move).valid();
@@ -159,6 +175,14 @@ bool matchesPieceMovement(const State &state, const Move &move) {
     int rowChange = move.to.row - move.from.row, colChange = move.to.col - move.from.col;
     int rowDistance = abs(rowChange), colDistance = abs(colChange);
     int forward = pawnDirection(piece.side);
+    if (move.ability != NO_ABILITY) {
+        if (move.ability == KNIGHT_SWAP) return true; // The friendly L-jump was checked above.
+        if (move.ability == BISHOP_STEP) return piece.type == BISHOP && rowDistance + colDistance == 1;
+        if (move.ability == PAWN_STRIKE) {
+            return piece.type == PAWN && rowChange == forward && colChange == 0 && !target.empty();
+        }
+        return false;
+    }
     if (piece.type == PAWN) {
         int startRow = 1;
         int enPassantRow = 4;
@@ -220,11 +244,14 @@ State applyMove(const State &state, const Move &move) {
     Piece piece = state.at(move.from), target = state.at(move.to);
     next.at(move.from) = Piece();
     next.at(move.to) = piece;
+    if (move.ability == KNIGHT_SWAP) {
+        next.at(move.from) = target;
+    }
     if (piece.type == PAWN && move.to.sameAs(state.enPassant) && move.from.col != move.to.col &&
         target.empty()) {
         next.at(Square(move.from.row, move.to.col)) = Piece();
     }
-    if (piece.type == KING) {
+    if (piece.type == KING || (move.ability == KNIGHT_SWAP && target.type == KING)) {
         next.castling.kingSide[piece.side] = false;
         next.castling.queenSide[piece.side] = false;
         if (piece.type == KING && abs(move.to.col - move.from.col) == 2) {
@@ -266,7 +293,7 @@ bool isLegalMove(const State &state, const Move &move) {
     return matchesPieceMovement(state, move) && !isInCheck(applyMove(state, move), state.turn);
 }
 
-vector<Move> getLegalMoves(const State &state) {
+vector<Move> getLegalMoves(const State &state, int ability) {
     vector<Move> moves;
     for (int row = 0; row < 8; ++row) {
         for (int col = 0; col < 8; ++col) {
@@ -274,7 +301,7 @@ vector<Move> getLegalMoves(const State &state) {
             if (piece.empty() || piece.side != state.turn) continue;
             for (int r = 0; r < 8; ++r) {
                 for (int c = 0; c < 8; ++c) {
-                    Move move(Square(row, col), Square(r, c));
+                    Move move(Square(row, col), Square(r, c), NO_PIECE, ability);
                     if (promotionSquare(state, move).valid()) {
                         int choices[4] = {QUEEN, ROOK, BISHOP, KNIGHT};
                         for (int i = 0; i < 4; i++) {
@@ -296,7 +323,9 @@ vector<Move> getLegalMoves(const State &state) {
 string getMoveNotation(const State &state, const Move &move, const State &next) {
     Piece piece = state.at(move.from);
     string text;
-    if (piece.type == KING && abs(move.to.col - move.from.col) == 2) {
+    if (move.ability == KNIGHT_SWAP) {
+        text = "N" + squareName(move.from) + "<->" + pieceLetter(state.at(move.to).type) + squareName(move.to);
+    } else if (piece.type == KING && abs(move.to.col - move.from.col) == 2) {
         if (move.to.col == 6) {
             text = "O-O";
         } else {
@@ -307,7 +336,7 @@ string getMoveNotation(const State &state, const Move &move, const State &next) 
         if (piece.type != PAWN) {
             text += pieceLetter(piece.type);
             bool ambiguous = false, sameFile = false, sameRank = false;
-            vector<Move> alternatives = getLegalMoves(state);
+            vector<Move> alternatives = getLegalMoves(state, move.ability);
             for (int i = 0; i < int(alternatives.size()); i++) {
                 Move other = alternatives[i];
                 if (other.to.sameAs(move.to) && !other.from.sameAs(move.from) &&
@@ -341,13 +370,16 @@ string getMoveNotation(const State &state, const Move &move, const State &next) 
         text += '=';
         text += pieceLetter(move.promotion);
     }
+    if (move.ability != NO_ABILITY) {
+        text += '*';
+    }
     if (isInCheck(next, next.turn)) {
-        text += '+'; // Game upgrades this to # after checking legal replies.
+        text += '+'; // Game upgrades this to # after checking ability escapes.
     }
     return text;
 }
 
-bool hasInsufficientMaterial(const State &state) {
+bool hasInsufficientMaterial(const State &state, bool abilitiesRemain) {
     int minors = 0, bishops = 0, bishopColor = -1;
     bool sameColor = true;
     for (int row = 0; row < 8; ++row) {
@@ -367,6 +399,7 @@ bool hasInsufficientMaterial(const State &state) {
         }
     }
     if (minors == 0) return true;
+    if (abilitiesRemain) return false;
     return minors == 1 || (minors == bishops && sameColor);
 }
 

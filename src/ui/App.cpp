@@ -14,7 +14,7 @@ class App {
 public:
     int run() {
         SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_MSAA_4X_HINT);
-        InitWindow(Width, Height, "RewindChess - Week 5");
+        InitWindow(Width, Height, "RewindChess - Week 6");
         if (!IsWindowReady()) throw runtime_error("Could not open the window.");
         SetExitKey(KEY_NULL);
         SetWindowMinSize(720, 540);
@@ -36,7 +36,7 @@ public:
             DrawRectangle(0, 0, Width, Height, Paper);
             DrawRectangle(0, 0, Width, 76, Ink);
             text("Rewind Chess", 36, 20, 32, Amber);
-            text("Week 5 / branching rewind", 350, 28, 20, WHITE);
+            text("Week 6 / modes and powers", 350, 28, 20, WHITE);
             drawBoard();
             drawControls();
             if (promoting_) drawPromotion();
@@ -61,6 +61,7 @@ private:
     bool promoting_ = false;
     Move promotion_;
 bool confirming_ = false;
+int ability_ = NO_ABILITY;
 
 
     void loadAssets() {
@@ -110,6 +111,7 @@ bool confirming_ = false;
         selected_ = Square();
         promoting_ = false;
 confirming_ = false;
+ability_ = NO_ABILITY;
 
     }
 
@@ -140,7 +142,7 @@ confirming_ = false;
         if (!click_ || game_.finished() || promoting_ || game_.previewing() || confirming_ || !CheckCollisionPointRec(mouse_, {BoardX, BoardY, Cell * 8, Cell * 8})) return;
         click_ = false;
         Square target(int((mouse_.y - BoardY) / Cell), int((mouse_.x - BoardX) / Cell));
-        vector<Move> moves = game_.availableMoves();
+        vector<Move> moves = game_.availableMoves(ability_);
         for (int i = 0; i < int(moves.size()); i++) {
             if (moves[i].from.sameAs(selected_) && moves[i].to.sameAs(target)) {
                 if (moves[i].promotion != NO_PIECE) {
@@ -158,7 +160,13 @@ confirming_ = false;
 
     void drawControls() {
         text(game_.statusText(), 640, 102, 21);
-        text("Five rewinds per player", 640, 154, 20);
+        string labels[] = {"Practice 5", "Match 1", "Powers 1"};
+        for (int mode = PRACTICE_MODE; mode <= ABILITIES_MODE; mode++) {
+            if (button({640.0f + mode * 114, 154, 108, 34}, labels[mode], !promoting_ && !confirming_)) {
+                game_.newGame(mode);
+                clearSelection();
+            }
+        }
         text("White rewinds: " + to_string(game_.rewindsLeft(WHITE_PLAYER)), 640, 220, 19);
         text("Black rewinds: " + to_string(game_.rewindsLeft(BLACK_PLAYER)), 640, 247, 19);
         text("Timeline " + to_string(game_.viewedTimeline()) + " / ply " + to_string(game_.viewedState()), 640, 300, 20);
@@ -181,8 +189,25 @@ confirming_ = false;
         }
         if (game_.previewing()) text("Read-only preview", 640, 470, 18, MAROON);
         if (button({640, 610, 340, 34}, "Claim draw", !promoting_ && !confirming_ && game_.canClaimDraw())) game_.claimDraw();
+        if (game_.mode() == ABILITIES_MODE) {
+            text("Power left: " + to_string(game_.abilitiesLeft(game_.live().turn)), 640, 510, 19);
+            string labels[] = {"N Swap", "B Step", "P Strike"};
+            int choices[] = {KNIGHT_SWAP, BISHOP_STEP, PAWN_STRIKE};
+            bool enabled = !promoting_ && !confirming_ && !game_.previewing() && !game_.finished() && game_.abilitiesLeft(game_.live().turn) > 0;
+            for (int i = 0; i < 3; i++) {
+                if (button({640.0f + i * 114, 544, 108, 34}, labels[i], enabled)) {
+                    if (ability_ == choices[i]) ability_ = NO_ABILITY;
+                    else ability_ = choices[i];
+                }
+            }
+            string selected = "Normal move";
+            if (ability_ == KNIGHT_SWAP) selected = "Knight Swap: friendly L-jump";
+            if (ability_ == BISHOP_STEP) selected = "Bishop Step: one square straight";
+            if (ability_ == PAWN_STRIKE) selected = "Pawn Strike: capture ahead";
+            text(selected, 640, 584, 17);
+        }
         if (button({640, 658, 340, 36}, "New game", !promoting_ && !confirming_)) {
-            game_.newGame();
+            game_.newGame(game_.mode());
             clearSelection();
             notice_.clear();
         }

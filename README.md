@@ -1,6 +1,6 @@
-# RewindChess - version 5
+# RewindChess - version 6
 
-**Sprint 5: Branching rewind** · 23 - 29 Nov 2026.
+**Sprint 6: Modes and abilities** · 30 Nov - 6 Dec 2026.
 
 RewindChess is a local two-player chess game in C++17. This folder reconstructs a planned milestone; it is not a historical record of work completed on those dates.
 
@@ -11,6 +11,7 @@ RewindChess is a local two-player chess game in C++17. This folder reconstructs 
 - Sprint 3: Check, checkmate, stalemate and king safety. Castling, en passant, all four promotions and notation.
 - Sprint 4: Complete snapshots after valid moves and vector-based history. Independent copy restoration, position keys and history-dependent draws.
 - Sprint 5: Read-only browsing and confirmation before branching. Original timelines are retained; each player has five rewinds.
+- Sprint 6: Practice / Competitive / Abilities with limits of 5 / 1 / 1. Knight Swap, Bishop Step and Pawn Strike; one shared power per player without refunds.
 
 ## Structure
 
@@ -51,13 +52,14 @@ Click a piece, then its destination. New game resets the match. Esc cancels the 
 When a pawn promotes, choose Queen, Rook, Bishop or Knight.
 A draw can be claimed when repetition or the 50-move rule permits it.
 Previous / Next browse saved states; Timeline changes branches; Back to live or End returns to the present. Continue from here requires confirmation before spending a rewind.
+Practice 5 / Match 1 / Powers 1 select a mode. N Swap / B Step / P Strike select a power; click it again or press Esc to cancel.
 
 ## Limitations and next steps
 
-Only the five-rewind configuration is available. The three modes and powers arrive in version6; the complete interface is integrated in version7.
+All game mechanics work through prototype controls. The final menus, lists, highlights, scrollable timelines and graphical polish arrive in version7.
 
 ## Planning and version mapping
 
-Retains the former version5. The provisional allowance is the Practice limit; all three modes arrive in sprint 6.
+Retains the former version6. Knight Swap is the current final knight power.
 
 The backlogs also include the group's planned website, documentation and QA work. This game snapshot does not certify website completion or historical activity by its owners. See [the eight sprint backlogs](../planning/Sprint_Backlogs_8_Weeks.md).

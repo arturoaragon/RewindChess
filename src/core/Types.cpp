@@ -8,6 +8,8 @@ using namespace std;
 // Named integer constants keep the choices readable without special types.
 const int WHITE_PLAYER = 0, BLACK_PLAYER = 1;
 const int NO_PIECE = 0, PAWN = 1, KNIGHT = 2, BISHOP = 3, ROOK = 4, QUEEN = 5, KING = 6;
+const int PRACTICE_MODE = 0, COMPETITIVE_MODE = 1, ABILITIES_MODE = 2;
+const int NO_ABILITY = 0, KNIGHT_SWAP = 1, BISHOP_STEP = 2, PAWN_STRIKE = 3;
 const int GAME_PLAYING = 0, CHECKMATE = 1, STALEMATE = 2, INSUFFICIENT_MATERIAL = 3;
 const int FIVEFOLD_REPETITION = 4, SEVENTY_FIVE_MOVES = 5, CLAIMED_DRAW = 6;
 
@@ -44,11 +46,14 @@ public:
     Square from;
     Square to;
     int promotion;
+    int ability;
 
-    Move(Square start = Square(), Square destination = Square(), int promotionType = NO_PIECE) {
+    Move(Square start = Square(), Square destination = Square(), int promotionType = NO_PIECE,
+         int chosenAbility = NO_ABILITY) {
         from = start;
         to = destination;
         promotion = promotionType;
+        ability = chosenAbility;
     }
 };
 
@@ -80,6 +85,7 @@ public:
 class Player {
 public:
     int rewindsUsed = 0;
+    int abilitiesUsed = 0;
 };
 
 #endif
