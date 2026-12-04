@@ -63,3 +63,9 @@ All game mechanics work through prototype controls. The final menus, lists, high
 Retains the former version6. Knight Swap is the current final knight power.
 
 The backlogs also include the group's planned website, documentation and QA work. This game snapshot does not certify website completion or historical activity by its owners. See [the eight sprint backlogs](../planning/Sprint_Backlogs_8_Weeks.md).
+
+## Building and Running (Sprint 6)
+
+- **Requirements:** CMake 3.20+ and a C++17 compiler (raylib 5.5 downloads automatically via FetchContent if not installed).
+- **Build:** cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release
+- **Run:** Launch RewindChess.exe with the assets/ folder alongside the executable. See docs/user-guide.md for rules, modes, abilities, and controls.
