@@ -158,8 +158,53 @@
     <section class="content-section">
       <div class="container">
         <h2>3. Special abilities</h2>
-        <div class="placeholder"><p>Content will be added soon.</p></div>
-        <!-- TODO sprint 6: modes and abilities -->
+        <p>Only in <strong>Competitive + Abilities</strong>. Each player gets one special move per game, shared by all three powers.</p>
+        <div class="card-grid abilities">
+          <article class="card ability">
+            <div class="mini-board" role="img" aria-label="Knight Swap: the white knight can swap places with the white bishop or the white pawn, because both are one knight jump away.">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span class="mb-target">&#9815;</span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span class="mb-piece">&#9816;</span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span class="mb-target">&#9817;</span><span></span>
+            </div>
+            <h3>Knight Swap</h3>
+            <p class="small">The knight swaps places with one of your own pieces that is one knight jump away.</p>
+          </article>
+          <article class="card ability">
+            <div class="mini-board" role="img" aria-label="Bishop Step: the white bishop can move one square up, down, left or right.">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span class="mb-dot"></span><span></span><span></span>
+              <span></span><span class="mb-dot"></span><span class="mb-piece">&#9815;</span><span class="mb-dot"></span><span></span>
+              <span></span><span></span><span class="mb-dot"></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3>Bishop Step</h3>
+            <p class="small">The bishop moves one square up, down, left or right, so it can change its square colour.</p>
+          </article>
+          <article class="card ability">
+            <div class="mini-board" role="img" aria-label="Pawn Strike: the white pawn captures the black knight directly in front of it.">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span class="mb-target">&#9822;</span><span></span><span></span>
+              <span></span><span></span><span class="mb-piece">&#9817;</span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3>Pawn Strike</h3>
+            <p class="small">The pawn captures the enemy piece directly in front of it, instead of diagonally.</p>
+          </article>
+        </div>
+        <ul class="rule-list">
+          <li>The special move is spent only when the move is legal and played. Your king must still be safe after it.</li>
+          <li>Using one power uses up your special move for the whole game.</li>
+          <li>Rewinds never give a used special move back.</li>
+          <li>In the game: pick a power in the <strong>Ability</strong> panel, then a piece, then a highlighted square. Click the power again or press Esc to go back to normal moves.</li>
+        </ul>
+        <figure class="shot">
+          <img src="img/game-knight-swap.webp" width="1088" height="819" loading="lazy"
+               alt="RewindChess in Competitive + Abilities mode. Knight Swap is selected and the knight on f3 is chosen; rings mark the white pieces it can swap with.">
+          <figcaption>Knight Swap selected in the game: the rings show which of your pieces the knight can swap with.</figcaption>
+        </figure>
       </div>
     </section>
 

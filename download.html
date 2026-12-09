@@ -36,8 +36,25 @@
     <section class="content-section" id="install">
       <div class="container">
         <h2>Installation</h2>
-        <div class="placeholder"><p>Installation steps will be added here.</p></div>
-        <!-- TODO sprint 6: install steps from filip's user guide -->
+        <ol class="steps-list">
+          <li><strong>Download.</strong> Open the RewindChess release page on GitHub and, under <em>Assets</em>, download the Windows <code>.zip</code> file.</li>
+          <li><strong>Extract.</strong> Right-click the file → <em>Extract All…</em> and choose a folder, for example your Desktop.</li>
+          <li><strong>Start.</strong> Open the folder and double-click <code>RewindChess.exe</code>. Keep the <code>assets</code> folder next to it: it has the pieces and the font.</li>
+          <li><strong>If Windows shows a warning</strong> (“Windows protected your PC”), click <em>More info</em> → <em>Run anyway</em>. It appears because the program is not signed.</li>
+        </ol>
+        <p class="small">Nothing is installed in the system. To remove the game, delete the folder.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="build">
+      <div class="container">
+        <h2>Build it yourself</h2>
+        <p>For developers: you need a C++17 compiler (we use MinGW-w64), CMake 3.20 or newer and Ninja. CMake downloads raylib 5.5 if it is missing. In PowerShell, in the folder with <code>CMakeLists.txt</code>:</p>
+<pre><code>$buildFolder = Join-Path "..\..\RewindChess-weekly-build" (Split-Path -Leaf $PWD)
+cmake -S . -B "$buildFolder" -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build "$buildFolder" --parallel
+&amp; "$buildFolder\RewindChess.exe"</code></pre>
+        <p class="small">The same steps are in the README of the repository.</p>
       </div>
     </section>
   </main>
