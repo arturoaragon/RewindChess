@@ -9,6 +9,7 @@
   <script src="js/site.js" defer></script>
 </head>
 <body data-page="download">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header id="site-header">
     <noscript>
       <nav class="container" aria-label="Main">
@@ -17,7 +18,7 @@
     </noscript>
   </header>
 
-  <main>
+  <main id="main">
     <div class="container page-head">
       <h1>Download</h1>
       <p class="lead">RewindChess will be available here as a program for Windows.</p>
@@ -26,10 +27,19 @@
     <section class="content-section" id="windows">
       <div class="container">
         <h2>Windows download</h2>
-        <div class="placeholder"><p>The download button will appear here when the first version of the game is released.</p></div>
-        <!-- download plan (docs/website-hosting.md): the button will link to
-             https://github.com/arturoaragon/RewindChess/releases/latest
-             so it always gives the newest .exe and the site doesn't need a change for every version -->
+        <div class="download-card">
+          <div>
+            <p class="eyebrow">Release candidate · version 7</p>
+            <h3>RewindChess for Windows</h3>
+            <p class="small">Free. Two players on one computer. No account, no timer.</p>
+          </div>
+          <div class="btn-row">
+            <!-- releases/latest always opens the newest release, so new versions need no change here -->
+            <a class="btn btn-primary" href="https://github.com/arturoaragon/RewindChess/releases/latest">Download for Windows</a>
+            <a class="btn btn-outline" href="https://github.com/arturoaragon/RewindChess/releases">All versions</a>
+          </div>
+        </div>
+        <p class="small more-link">The button opens the release page on GitHub. Download the <code>.zip</code> under <em>Assets</em>, then follow the steps below. If no release is listed yet, you can <a href="#build">build the game yourself</a>.</p>
       </div>
     </section>
 
@@ -50,7 +60,7 @@
       <div class="container">
         <h2>Build it yourself</h2>
         <p>For developers: you need a C++17 compiler (we use MinGW-w64), CMake 3.20 or newer and Ninja. CMake downloads raylib 5.5 if it is missing. In PowerShell, in the folder with <code>CMakeLists.txt</code>:</p>
-<pre><code>$buildFolder = Join-Path "..\..\RewindChess-weekly-build" (Split-Path -Leaf $PWD)
+<pre tabindex="0" aria-label="Build commands"><code>$buildFolder = Join-Path "..\..\RewindChess-weekly-build" (Split-Path -Leaf $PWD)
 cmake -S . -B "$buildFolder" -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build "$buildFolder" --parallel
 &amp; "$buildFolder\RewindChess.exe"</code></pre>

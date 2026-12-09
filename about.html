@@ -9,6 +9,7 @@
   <script src="js/site.js" defer></script>
 </head>
 <body data-page="about">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header id="site-header">
     <noscript>
       <nav class="container" aria-label="Main">
@@ -17,7 +18,7 @@
     </noscript>
   </header>
 
-  <main>
+  <main id="main">
     <div class="container page-head">
       <h1>About</h1>
       <p class="lead">RewindChess is a Software Engineering team project by Group F (October – December 2026).</p>
@@ -36,7 +37,18 @@
         </ul>
       </div>
     </section>
-    <!-- TODO sprint 7: credits -->
+    <section class="content-section" id="credits">
+      <div class="container">
+        <h2>Credits</h2>
+        <ul class="team-list">
+          <li><strong>Chess pieces:</strong> Chessnut by Alexis Luengas, Apache License 2.0.</li>
+          <li><strong>Font in the game:</strong> Atkinson Hyperlegible, © 2020 Braille Institute of America, SIL Open Font License 1.1.</li>
+          <li><strong>Graphics library:</strong> raylib by Ramon Santamaria and contributors, zlib/libpng license.</li>
+          <li><strong>Website:</strong> design from our team mockup; screenshots taken from the game.</li>
+          <li><strong>Source code:</strong> <a href="https://github.com/arturoaragon/RewindChess">github.com/arturoaragon/RewindChess</a></li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <footer id="site-footer"></footer>

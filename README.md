@@ -11,9 +11,9 @@ The plan for the website is in [`docs/website-plan.md`](../docs/website-plan.md)
 | File | Page |
 |---|---|
 | `index.html` | Home: introduction, history picture, game modes, how a rewind works, screenshots |
-| `how-to-play.html` | Game modes table, rewind rules with the branch picture and rewind flow, special abilities |
-| `about.html` | About: project and team |
-| `download.html` | Download, installation steps, build from source |
+| `how-to-play.html` | Game modes table, rewind rules with the branch picture and rewind flow, special abilities, controls, FAQ |
+| `about.html` | About: project, team and credits |
+| `download.html` | Download button (GitHub release), installation steps, build from source |
 
 ## Structure
 
@@ -42,6 +42,13 @@ The site is published with GitHub Pages from the `gh-pages` branch. How it works
 ## Screenshots
 
 The pictures in `img/` are real screenshots of the game (version 7), made smaller and saved as WebP. Every picture has `width`, `height` and `alt` set in the HTML.
+
+## Accessibility
+
+- Every page starts with a "Skip to content" link (visible when you press Tab).
+- Pictures have `alt` texts; the small boards and the SVG diagrams have `role="img"` with a text description.
+- The FAQ uses `<details>`, so it opens with the keyboard without any JavaScript.
+- Checked with axe-core (WCAG 2.1 A/AA): no problems on any page at desktop and phone width.
 
 ## Open it
 
