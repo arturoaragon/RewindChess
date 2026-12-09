@@ -4,6 +4,10 @@ project(RewindChess LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(BUILD_SHARED_LIBS OFF)
+if(MSVC)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
 
 # Get the graphics library if it is not already installed.
 find_package(raylib 5.5 QUIET)
@@ -17,11 +21,19 @@ if(NOT raylib_FOUND)
     FetchContent_MakeAvailable(raylib)
 endif()
 
-# main.cpp includes the other game files, so compile only this entry point.
-add_executable(RewindChess src/main.cpp)
+# main.cpp includes the engine and App; embed resources before compiling it.
+file(GLOB_RECURSE GAME_ASSETS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/assets/*")
+set(EMBEDDED_ASSETS "${CMAKE_CURRENT_BINARY_DIR}/generated/EmbeddedAssets.h")
+add_custom_command(OUTPUT "${EMBEDDED_ASSETS}"
+    COMMAND ${CMAKE_COMMAND}
+        "-DASSET_ROOT=${CMAKE_CURRENT_SOURCE_DIR}/assets"
+        "-DOUTPUT_FILE=${EMBEDDED_ASSETS}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedAssets.cmake"
+    DEPENDS ${GAME_ASSETS} "${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedAssets.cmake"
+    VERBATIM)
+add_executable(RewindChess WIN32 src/main.cpp src/ui/StartupError.cpp "${EMBEDDED_ASSETS}")
+target_include_directories(RewindChess PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
 target_link_libraries(RewindChess PRIVATE raylib)
-
-# Put the images and fonts next to the program.
-add_custom_command(TARGET RewindChess POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-            "${CMAKE_CURRENT_SOURCE_DIR}/assets" "$<TARGET_FILE_DIR:RewindChess>/assets")
+if(MINGW)
+    target_link_options(RewindChess PRIVATE -static -static-libgcc -static-libstdc++)
+endif()

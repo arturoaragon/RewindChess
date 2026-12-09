@@ -1,0 +1,16 @@
+# Embed the original bytes, including redistribution licenses, without requiring
+# Python or a platform-specific resource compiler at build time.
+file(GLOB_RECURSE assets RELATIVE "${ASSET_ROOT}" "${ASSET_ROOT}/*")
+get_filename_component(output_directory "${OUTPUT_FILE}" DIRECTORY)
+file(MAKE_DIRECTORY "${output_directory}")
+file(WRITE "${OUTPUT_FILE}" "#pragma once\n#include <cstring>\n#include <stdexcept>\nnamespace EmbeddedAssets {\nstruct Asset { const char* name; const unsigned char* data; int size; };\n")
+set(entries "")
+set(index 0)
+foreach(asset IN LISTS assets)
+    file(READ "${ASSET_ROOT}/${asset}" bytes HEX)
+    string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1," bytes "${bytes}")
+    file(APPEND "${OUTPUT_FILE}" "inline const unsigned char data${index}[] = {${bytes}};\n")
+    string(APPEND entries "{\"${asset}\", data${index}, sizeof(data${index})},\n")
+    math(EXPR index "${index} + 1")
+endforeach()
+file(APPEND "${OUTPUT_FILE}" "inline const Asset files[] = {\n${entries}};\ninline const Asset& get(const char* name) {\nfor (const auto& asset : files) if (std::strcmp(asset.name, name) == 0) return asset;\nthrow std::runtime_error(\"Missing embedded asset\");\n}\n}\n")

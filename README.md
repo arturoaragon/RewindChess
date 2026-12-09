@@ -33,7 +33,7 @@ Double-click `RewindChess.exe`, or run this command in PowerShell from this fold
 .\RewindChess.exe
 ```
 
-The included executable is for 64-bit Windows and needs no compiler. Keep the `assets` folder beside it.
+The included executable is for 64-bit Windows and needs no compiler or additional files. Images, fonts and their licenses are embedded in `RewindChess.exe`; you can copy just that file to another folder and run it.
 
 ## Build and run
 
@@ -46,7 +46,7 @@ cmake --build "$buildFolder" --parallel
 & "$buildFolder\RewindChess.exe"
 ```
 
-The path is relative and uses the current folder name automatically. Generated files stay outside the source project, under `RewindChess-weekly-build`.
+The path is relative and uses the current folder name automatically. Generated files stay outside the source project, under `RewindChess-weekly-build`. CMake embeds the files in `assets/` during the build and links the Windows runtime statically, producing a standalone executable without a terminal window.
 
 ## Controls
 

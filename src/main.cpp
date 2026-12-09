@@ -1,7 +1,8 @@
 #include "ui/App.cpp"
 
 #include <exception>
-#include <iostream>
+
+void showStartupError(const char* message);
 
 using namespace std;
 
@@ -10,7 +11,7 @@ int main() {
         App app;
         return app.run();
     } catch (const exception &error) {
-        cerr << "RewindChess: " << error.what() << '\n';
+        showStartupError(error.what());
         return 1;
     }
 }

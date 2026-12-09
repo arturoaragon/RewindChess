@@ -3,6 +3,7 @@
 
 #include "../core/Game.cpp"
 #include "raylib.h"
+#include "EmbeddedAssets.h"
 #include <algorithm>
 #include <cmath>
 #include <sstream>
@@ -165,7 +166,6 @@ private:
             font = loadedFont;
         }
     };
-    string fontFiles_[2];
     vector<SizedFont> fonts_;
     Texture2D pieces_[2][7]{};
     float pixelScale_ = 1;
@@ -186,15 +186,6 @@ private:
     double noticeUntil_ = 0;
 
     void loadAssets() {
-        string assets = string(GetApplicationDirectory()) + "assets/";
-        if (!DirectoryExists((assets + "pieces").c_str())) {
-            assets = string(GetWorkingDirectory()) + "/assets/";
-        }
-        if (!DirectoryExists((assets + "pieces").c_str())) {
-            throw runtime_error("Missing assets folder beside the program.");
-        }
-        fontFiles_[0] = assets + "fonts/AtkinsonHyperlegible-Regular.ttf";
-        fontFiles_[1] = assets + "fonts/AtkinsonHyperlegible-Bold.ttf";
         for (int side = 0; side < 2; ++side) {
             for (int type = 1; type <= 6; ++type) {
                 string prefix = "b";
@@ -202,7 +193,10 @@ private:
                     prefix = "w";
                 }
                 string file = prefix + pieceLetter(type) + ".png";
-                pieces_[side][type] = LoadTexture((assets + "pieces/" + file).c_str());
+                const auto& asset = EmbeddedAssets::get(("pieces/" + file).c_str());
+                Image image = LoadImageFromMemory(".png", asset.data, asset.size);
+                pieces_[side][type] = LoadTextureFromImage(image);
+                UnloadImage(image);
                 if (pieces_[side][type].id == 0) throw runtime_error("Could not load piece image: " + file);
                 GenTextureMipmaps(&pieces_[side][type]);
                 SetTextureFilter(pieces_[side][type], TEXTURE_FILTER_TRILINEAR);
@@ -235,7 +229,10 @@ private:
         if (bold) {
             file = 1;
         }
-        Font font = LoadFontEx(fontFiles_[file].c_str(), pixels, nullptr, 0);
+        const auto& asset = EmbeddedAssets::get(file == 0
+            ? "fonts/AtkinsonHyperlegible-Regular.ttf"
+            : "fonts/AtkinsonHyperlegible-Bold.ttf");
+        Font font = LoadFontFromMemory(".ttf", asset.data, asset.size, pixels, nullptr, 0);
         if (font.texture.id == 0 || font.texture.id == GetFontDefault().texture.id) {
             throw runtime_error("Could not load the interface font.");
         }
