@@ -9,6 +9,7 @@
   <script src="js/site.js" defer></script>
 </head>
 <body data-page="how-to-play">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header id="site-header">
     <noscript>
       <nav class="container" aria-label="Main">
@@ -17,7 +18,7 @@
     </noscript>
   </header>
 
-  <main>
+  <main id="main">
     <div class="container page-head">
       <h1>How to play</h1>
       <p class="lead">RewindChess uses the normal rules of chess, including check, castling, promotion and en passant. On top of that, you get rewinds and, in one mode, a special move.</p>
@@ -52,7 +53,7 @@
         <div class="card-grid">
           <article class="card">
             <h3>Looking is free</h3>
-            <p class="small">Go back through the history or switch timelines to see old positions. You cannot move pieces while viewing.</p>
+            <p class="small">Click any move in the move list or any timeline to view it. You cannot move pieces while viewing.</p>
           </article>
           <article class="card">
             <h3>Playing on costs one rewind</h3>
@@ -123,7 +124,7 @@
           <figcaption>Timeline 1 starts with a copy of moves 1–3 (dashed) and continues with new moves (amber). Timeline 0 is not changed, and you can still look at it.</figcaption>
         </figure>
 
-        <!-- rewind flow (sprint 5), same buttons as in the game (version 5) -->
+        <!-- rewind flow, same buttons as in the game (version 7) -->
         <h3 class="flow-title">The rewind flow, step by step</h3>
         <ol class="flow">
           <li>
@@ -134,12 +135,12 @@
           <li>
             <span class="flow-num">2</span>
             <h4>View mode</h4>
-            <p class="small">Go back through the history or switch to another timeline. The board shows the old position and is read-only. Nothing is spent.</p>
+            <p class="small">Click a move in the move list or a timeline in the timeline browser. The board shows the old position and is read-only. Nothing is spent.</p>
           </li>
           <li>
             <span class="flow-num">3</span>
             <h4>Confirm</h4>
-            <p class="small">Press “Continue from here”. A window asks “Open a new timeline?”. Press “Use rewind” to go on, or “Cancel”.</p>
+            <p class="small">Press “Continue from here – 1 rewind”. A window asks “Open a new timeline?”. Press “Use 1 rewind and continue”, or “Cancel”.</p>
           </li>
           <li>
             <span class="flow-num">4</span>
@@ -148,7 +149,7 @@
           </li>
         </ol>
         <ul class="flow-notes">
-          <li><strong>Changed your mind?</strong> Press “Cancel” in the window or “Back to live” to leave view mode. Nothing is spent.</li>
+          <li><strong>Changed your mind?</strong> Press “Cancel” in the window, or “Back to live game” to leave view mode. Nothing is spent.</li>
           <li><strong>No rewinds left?</strong> “Continue from here” is turned off, but you can still look at the history.</li>
           <li><strong>Who pays?</strong> The player whose turn it is in the live game.</li>
         </ul>
@@ -211,9 +212,64 @@
     <section class="content-section">
       <div class="container">
         <h2>4. Controls</h2>
-        <div class="placeholder"><p>The main controls will be added here, with a link to the full user guide.</p></div>
-        <!-- guide plan (docs/website-hosting.md): short list of controls here,
-             the full user guide stays in docs/ (filip) and we only link to it -->
+        <div class="card-grid controls">
+          <article class="card">
+            <h3>Mouse</h3>
+            <ul class="plain-list small">
+              <li>Click your piece, then a highlighted square to move.</li>
+              <li>Click a move or a timeline to view it.</li>
+              <li><strong>Flip board</strong> turns the board around.</li>
+              <li><strong>New game</strong> → <strong>Choose a mode</strong> starts again.</li>
+              <li><strong>How to play</strong> opens the help inside the game.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Keyboard</h3>
+            <ul class="plain-list small">
+              <li><kbd>←</kbd> <kbd>→</kbd> step back and forward in the history</li>
+              <li><kbd>Home</kbd> start of the timeline · <kbd>End</kbd> back to the live game</li>
+              <li><kbd>F</kbd> flip the board · <kbd>F11</kbd> full screen</li>
+              <li><kbd>Esc</kbd> cancel a selection, a power or a window</li>
+            </ul>
+          </article>
+        </div>
+        <p class="small more-link">The full user guide is in our repository: <a href="https://github.com/arturoaragon/RewindChess/blob/main/docs/user-guide.md">docs/user-guide.md</a>.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="faq">
+      <div class="container">
+        <h2>5. FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>Can I play online or against the computer?</summary>
+            <p>No. RewindChess is for two players on one computer. There is no online play and no computer opponent.</p>
+          </details>
+          <details>
+            <summary>Does looking at old moves cost a rewind?</summary>
+            <p>No. Viewing the history or another timeline is free. Only “Continue from here” costs one rewind.</p>
+          </details>
+          <details>
+            <summary>What happens to the old game after a rewind?</summary>
+            <p>It stays saved as its own timeline. You can still open it in the timeline browser.</p>
+          </details>
+          <details>
+            <summary>Who pays for a rewind?</summary>
+            <p>The player whose turn it is in the live game. The game tells you in the window before you confirm.</p>
+          </details>
+          <details>
+            <summary>Do I get a rewind or a special move back?</summary>
+            <p>No. Used rewinds and special moves stay used, even after another rewind.</p>
+          </details>
+          <details>
+            <summary>Is there a timer or an account?</summary>
+            <p>No. No accounts and no timer, just two players and the board.</p>
+          </details>
+          <details>
+            <summary>What do I need to run it?</summary>
+            <p>A Windows computer. Unzip the download and start <code>RewindChess.exe</code>; see <a href="download.html#install">Installation</a>.</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
