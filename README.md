@@ -1,6 +1,6 @@
-# RewindChess - version 7
+# RewindChess - version 8
 
-**Sprint 7: Final UI and release candidate** · 7 - 13 Dec 2026.
+**Sprint 8: Final delivery** · 14 - 20 Dec 2026.
 
 RewindChess is a local two-player chess game in C++17. This folder reconstructs a planned milestone; it is not a historical record of work completed on those dates.
 
@@ -13,6 +13,7 @@ RewindChess is a local two-player chess game in C++17. This folder reconstructs 
 - Sprint 5: Read-only browsing and confirmation before branching. Original timelines are retained; each player has five rewinds.
 - Sprint 6: Practice / Competitive / Abilities with limits of 5 / 1 / 1. Knight Swap, Bishop Step and Pawn Strike; one shared power per player without refunds.
 - Sprint 7: Complete interface: menus, help, lists, branches, highlights, resources and alerts. Sharp text, window polish, controls and a complete Windows release candidate.
+- Sprint 8: Final version: code freeze, review and delivery. The complete implementation is the same as the former versiondef.
 
 ## Structure
 
@@ -56,10 +57,10 @@ Choose a mode in the starting menu. Move and timeline lists show read-only previ
 
 ## Limitations and next steps
 
-This is a complete release candidate; sprint 8 freezes and verifies the same implementation. Website publishing and second-PC checks remain backlog tasks rather than verified repository deliverables.
+Local two-player game with memory-only history. No AI, networking or game saves. Website publishing and external delivery checks are not claimed verified.
 
 ## Planning and version mapping
 
-Merges the former version7 and version8, using the former version8 complete implementation.
+Merges the former version9 and versiondef: version8 is the former versiondef with adapted documentation.
 
 The backlogs also include the group's planned website, documentation and QA work. This game snapshot does not certify website completion or historical activity by its owners. See [the eight sprint backlogs](../planning/Sprint_Backlogs_8_Weeks.md).
