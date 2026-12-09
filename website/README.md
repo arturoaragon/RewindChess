@@ -10,10 +10,10 @@ The plan for the website is in [`docs/website-plan.md`](../docs/website-plan.md)
 
 | File | Page |
 |---|---|
-| `index.html` | Home: introduction, history picture, game modes, how a rewind works |
-| `how-to-play.html` | Game modes table, rewind rules with the branch picture; abilities and controls come later |
+| `index.html` | Home: introduction, history picture, game modes, how a rewind works, screenshots |
+| `how-to-play.html` | Game modes table, rewind rules with the branch picture and rewind flow, special abilities |
 | `about.html` | About: project and team |
-| `download.html` | Download (placeholder) |
+| `download.html` | Download, installation steps, build from source |
 
 ## Structure
 
@@ -21,7 +21,8 @@ The plan for the website is in [`docs/website-plan.md`](../docs/website-plan.md)
 website/
 ├── index.html, how-to-play.html, about.html, download.html
 ├── css/style.css     styles from the mockup + phone layout
-└── js/site.js        shared header (menu) and footer
+├── js/site.js        shared header (menu) and footer
+└── img/              screenshots from the game (WebP)
 ```
 
 Every page has an empty `<header id="site-header">` and `<footer id="site-footer">`. `js/site.js` fills them from one list (`PAGES`), so the menu is changed in one place. To add a page: copy a page, change the title and `data-page`, add it to `PAGES` and to the `<noscript>` menu.
@@ -37,6 +38,10 @@ Every page has an empty `<header id="site-header">` and `<footer id="site-footer
 Staging preview: **https://arturoaragon.github.io/RewindChess/**
 
 The site is published with GitHub Pages from the `gh-pages` branch. How it works and the commands are in [`docs/website-hosting.md`](../docs/website-hosting.md).
+
+## Screenshots
+
+The pictures in `img/` are real screenshots of the game (version 7), made smaller and saved as WebP. Every picture has `width`, `height` and `alt` set in the HTML.
 
 ## Open it
 
