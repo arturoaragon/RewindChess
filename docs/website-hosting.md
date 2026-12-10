@@ -67,11 +67,11 @@ The `gh-pages` branch has to exist first, so Ivan publishes once before Arturo d
 
 | Content | Comes from | Goes to | Sprint |
 |---|---|---|---|
-| Windows game (`.exe`) | Samuel: GitHub Release of the repository | Download page, "Windows download": a button that links to `https://github.com/arturoaragon/RewindChess/releases/latest` | 7 – 8 |
+| Windows game (`.exe`) | App team: `RewindChess.exe` in the repository (version 8, see section 5) | Download page, "Windows download": a button that downloads the file | 7 – 8 |
 | Installation steps | Filip: user guide | Download page, "Installation" | 6 |
 | Controls | Filip: user guide | How to play, "4. Controls": short list + link to the full guide | 6 – 7 |
 
-- The `.exe` is **not** stored in the website or the repository. The button links to the latest release, so a new version does not need a website change.
+- The `.exe` is **not** stored in the website. The button links to the file in the repository, so a new version from the app team needs no website change.
 - The full user guide stays in `docs/` (Filip). The website shows only the short version and links to the guide, so the text is written once.
 - The sections are already prepared on the pages (`download.html#windows`, `download.html#install`, `how-to-play.html` section 4), so the content can be dropped in later.
 
@@ -101,6 +101,39 @@ After the site is online, the same check is done once on the real address:
 - [ ] Menu works on all 4 pages
 - [ ] "Compare the modes" and "All rewind rules" open the right part of How to play
 - [ ] Phone view checked on a real phone
+
+## 5. Final website (Sprint 8)
+
+**Final address:** https://rewindchess.duckdns.org/ · **fallback:** https://arturoaragon.github.io/RewindChess/
+
+### What changed for the download
+
+In version 8 the app team put `RewindChess.exe` in the repository and the pictures and the font are inside the program. There is no GitHub Release, so the Download button now links straight to the file in `main`:
+
+`https://github.com/arturoaragon/RewindChess/raw/main/RewindChess.exe`
+
+The installation steps were shortened to "download, double-click". This replaces the GitHub Release plan from section 3.
+
+### Publishing with DuckDNS – the order matters
+
+If the custom domain is set before DuckDNS points to GitHub, the old address redirects to a name that does not work yet, and the site is down. So:
+
+1. **Ivan – DuckDNS:** log in on duckdns.org, add the name `rewindchess`, set its IPv4 to `185.199.108.153` (GitHub Pages) and click *update ip*.
+2. **Ivan – publish:** push `main` and update `gh-pages` with the commands from section 1. `website/CNAME` (one line: `rewindchess.duckdns.org`) is now part of the site, so every update keeps the domain.
+3. **Arturo – custom domain:** Settings → Pages → *Custom domain* → `rewindchess.duckdns.org` → Save. When GitHub shows that the certificate is ready, tick **Enforce HTTPS**.
+
+**If it does not work** (DNS check fails or no HTTPS after a day): Arturo removes the custom domain, Ivan deletes `website/CNAME`, commits and updates `gh-pages`. The site is back on the `github.io` address.
+
+### Delivery check (done before publishing)
+
+| Check | Result |
+|---|---|
+| All internal links, anchors and images on the 4 pages | OK |
+| External links: repository, `RewindChess.exe` in `main`, `docs/user-guide.md` | The files exist in `main` |
+| `RewindChess.exe` in the repository | 64-bit Windows GUI program; only needs Windows system libraries (GDI32, KERNEL32, SHELL32, USER32, WINMM, msvcrt) |
+| "Nothing else is needed" in the instructions | Built version 8 and started it alone in an empty folder: the start screen opens with pieces and font, so the assets are really inside the program |
+| Build steps on the website vs. README | Same commands |
+| User guide linked from How to play | Link works, but the guide still says "Knight Step"; the game has **Knight Swap** – Filip has to fix the guide |
 
 ## Sources
 
