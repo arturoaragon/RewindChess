@@ -104,7 +104,7 @@ After the site is online, the same check is done once on the real address:
 
 ## 5. Final website (Sprint 8)
 
-**Final address:** https://rewindchess.duckdns.org/ · **fallback:** https://arturoaragon.github.io/RewindChess/
+**Final address:** https://rewind-chess.duckdns.org/ · **fallback:** https://arturoaragon.github.io/RewindChess/
 
 ### What changed for the download
 
@@ -114,13 +114,19 @@ In version 8 the app team put `RewindChess.exe` in the repository and the pictur
 
 The installation steps were shortened to "download, double-click". This replaces the GitHub Release plan from section 3.
 
+### The first name was taken
+
+The plan was `rewindchess.duckdns.org`. On 10 Dec it turned out that this name is already registered by another DuckDNS user: `nslookup rewindchess.duckdns.org` returned `212.191.80.165`, a server that is not GitHub. I had already published `website/CNAME` with this name, so I removed it right away and updated `gh-pages` again (the site stayed on the `github.io` address). Then I registered **`rewind-chess`** instead.
+
+**Lesson:** check that the name is really ours and points to GitHub (`nslookup <name>.duckdns.org` → `185.199.108.153`) **before** adding `CNAME`.
+
 ### Publishing with DuckDNS – the order matters
 
 If the custom domain is set before DuckDNS points to GitHub, the old address redirects to a name that does not work yet, and the site is down. So:
 
-1. **Ivan – DuckDNS:** log in on duckdns.org, add the name `rewindchess`, set its IPv4 to `185.199.108.153` (GitHub Pages) and click *update ip*.
-2. **Ivan – publish:** push `main` and update `gh-pages` with the commands from section 1. `website/CNAME` (one line: `rewindchess.duckdns.org`) is now part of the site, so every update keeps the domain.
-3. **Arturo – custom domain:** Settings → Pages → *Custom domain* → `rewindchess.duckdns.org` → Save. When GitHub shows that the certificate is ready, tick **Enforce HTTPS**.
+1. **Ivan – DuckDNS:** log in on duckdns.org, add the name `rewind-chess`, set its IPv4 to `185.199.108.153` (GitHub Pages) and click *update ip*. Check with `nslookup rewind-chess.duckdns.org`.
+2. **Ivan – publish:** push `main` and update `gh-pages` with the commands from section 1. `website/CNAME` (one line: `rewind-chess.duckdns.org`) is now part of the site, so every update keeps the domain.
+3. **Arturo – custom domain:** Settings → Pages → *Custom domain* → `rewind-chess.duckdns.org` → Save. When GitHub shows that the certificate is ready, tick **Enforce HTTPS**.
 
 **If it does not work** (DNS check fails or no HTTPS after a day): Arturo removes the custom domain, Ivan deletes `website/CNAME`, commits and updates `gh-pages`. The site is back on the `github.io` address.
 

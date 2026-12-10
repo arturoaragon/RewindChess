@@ -36,7 +36,7 @@ Every page has an empty `<header id="site-header">` and `<footer id="site-footer
 
 ## Publishing
 
-Final address: **https://rewindchess.duckdns.org/** (fallback: https://arturoaragon.github.io/RewindChess/)
+Final address: **https://rewind-chess.duckdns.org/** (fallback: https://arturoaragon.github.io/RewindChess/)
 
 The site is published with GitHub Pages from the `gh-pages` branch. `CNAME` holds the DuckDNS name, so it must stay in this folder. How it works and the commands are in [`docs/website-hosting.md`](../docs/website-hosting.md).
 
