@@ -29,17 +29,18 @@
         <h2>Windows download</h2>
         <div class="download-card">
           <div>
-            <p class="eyebrow">Release candidate · version 7</p>
+            <p class="eyebrow">Final version · version 8</p>
             <h3>RewindChess for Windows</h3>
-            <p class="small">Free. Two players on one computer. No account, no timer.</p>
+            <p class="small">Free. Two players on one computer. No account, no timer. One file, about 4.6 MB.</p>
           </div>
           <div class="btn-row">
-            <!-- releases/latest always opens the newest release, so new versions need no change here -->
-            <a class="btn btn-primary" href="https://github.com/arturoaragon/RewindChess/releases/latest">Download for Windows</a>
-            <a class="btn btn-outline" href="https://github.com/arturoaragon/RewindChess/releases">All versions</a>
+            <!-- version 8 ships RewindChess.exe in the repository (assets are inside the exe),
+                 so the button downloads that file from main -->
+            <a class="btn btn-primary" href="https://github.com/arturoaragon/RewindChess/raw/main/RewindChess.exe">Download for Windows</a>
+            <a class="btn btn-outline" href="https://github.com/arturoaragon/RewindChess">Source code</a>
           </div>
         </div>
-        <p class="small more-link">The button opens the release page on GitHub. Download the <code>.zip</code> under <em>Assets</em>, then follow the steps below. If no release is listed yet, you can <a href="#build">build the game yourself</a>.</p>
+        <p class="small more-link">The button downloads <code>RewindChess.exe</code> from our GitHub repository. If your browser asks whether to keep the file, choose <em>Keep</em>. You can also <a href="#build">build the game yourself</a>.</p>
       </div>
     </section>
 
@@ -47,12 +48,11 @@
       <div class="container">
         <h2>Installation</h2>
         <ol class="steps-list">
-          <li><strong>Download.</strong> Open the RewindChess release page on GitHub and, under <em>Assets</em>, download the Windows <code>.zip</code> file.</li>
-          <li><strong>Extract.</strong> Right-click the file → <em>Extract All…</em> and choose a folder, for example your Desktop.</li>
-          <li><strong>Start.</strong> Open the folder and double-click <code>RewindChess.exe</code>. Keep the <code>assets</code> folder next to it: it has the pieces and the font.</li>
+          <li><strong>Download.</strong> Click <em>Download for Windows</em> above. You get one file, <code>RewindChess.exe</code>.</li>
+          <li><strong>Start.</strong> Double-click <code>RewindChess.exe</code> (for example in your Downloads folder). The pieces and the font are inside the file, so nothing else is needed.</li>
           <li><strong>If Windows shows a warning</strong> (“Windows protected your PC”), click <em>More info</em> → <em>Run anyway</em>. It appears because the program is not signed.</li>
         </ol>
-        <p class="small">Nothing is installed in the system. To remove the game, delete the folder.</p>
+        <p class="small">Nothing is installed in the system. To remove the game, delete the file.</p>
       </div>
     </section>
 
@@ -64,7 +64,7 @@
 cmake -S . -B "$buildFolder" -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build "$buildFolder" --parallel
 &amp; "$buildFolder\RewindChess.exe"</code></pre>
-        <p class="small">The same steps are in the README of the repository.</p>
+        <p class="small">CMake puts the pictures and the font inside the program, so the result is the same single <code>.exe</code>. The same steps are in the README of the repository.</p>
       </div>
     </section>
   </main>
